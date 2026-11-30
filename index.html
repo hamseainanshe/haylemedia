@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hayle Media Solutions – Live News</title>
+<title>Hayle Media Solutions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;500;600&display=swap">
 <style>
 :root{
   --purple:#3d1676; --purple-deep:#2a0f52; --yellow:#ffdd00; --black:#0d0a14;
-  --bg:#f6f3fb; --surface:#ffffff; --text:#1b1230; --muted:#625b73; --line:#ddd5ec;
-  --head:"Archivo Black","Arial Black",Impact,sans-serif;
+  --bg:#f4f4f4; --surface:#ffffff; --text:#171717; --muted:#686868; --line:#e4e4e4;
+  --head:"Outfit","Segoe UI",Helvetica,Arial,sans-serif;
   --body:"Outfit","Segoe UI",Helvetica,Arial,sans-serif;
   color-scheme:light;
   box-sizing:border-box;
@@ -18,60 +18,80 @@
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#150a29;--surface:#1f1238;--text:#f1ecfa;--muted:#b3a8cc;--line:#392655;color-scheme:dark}
+  :root:not([data-theme="light"]){--bg:#171717;--surface:#222;--text:#f5f5f5;--muted:#b9b9b9;--line:#383838;color-scheme:dark}
 }
-:root[data-theme="dark"]{--bg:#150a29;--surface:#1f1238;--text:#f1ecfa;--muted:#b3a8cc;--line:#392655;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#171717;--surface:#222;--text:#f5f5f5;--muted:#b9b9b9;--line:#383838;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 var(--body)}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
 
 /* ticker */
 .ticker{background:var(--black);color:#fff;font-size:14px;overflow:hidden;white-space:nowrap}
 .ticker .wrap{display:flex;align-items:center;gap:14px;height:38px}
-.ticker b{background:var(--yellow);color:var(--purple);font-family:var(--head);font-weight:400;padding:3px 10px;flex:none}
+.ticker b{background:#c91e2b;color:#fff;font-family:var(--body);font-weight:600;padding:3px 10px;flex:none;text-transform:uppercase}
 .ticker span{overflow:hidden;text-overflow:ellipsis}
 
 /* header */
-header.top{background:var(--purple);color:#fff}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0}
-.brand{display:flex;align-items:center;gap:14px}
-.brand-logo{display:block;width:92px;height:92px;flex:none;object-fit:contain}
+header.top{background:var(--surface);color:var(--text);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.brand-logo{display:block;width:72px;height:72px;flex:none;object-fit:contain}
+.site-title{display:flex;align-items:center;flex:1;min-width:0;min-height:60px;margin-right:12px;padding:8px 16px;color:var(--text);font-size:clamp(20px,2.4vw,28px);font-weight:700;line-height:1.15}
 .tools{display:flex;align-items:center;gap:10px;font-size:14px}
 .tools .date{opacity:.85}
 .btn{font:600 15px var(--body);border:0;cursor:pointer;padding:10px 18px;background:var(--yellow);color:var(--purple);border-radius:2px}
 .btn:hover{background:#fff}
-.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);padding:8px 12px}
-.ghost:hover{background:rgba(255,255,255,.14)}
-nav.main{background:var(--purple-deep);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
-nav.main .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav.main a{color:#fff;padding:13px 16px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
-nav.main a:hover,nav.main a.on{border-color:var(--yellow)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--purple-deep);z-index:10}
+ .ghost{background:transparent;color:var(--text);border:1.5px solid var(--line);padding:8px 12px}
+ .ghost:hover{background:var(--bg)}
+nav.main{background:var(--surface);border-bottom:2px solid var(--text);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav.main .wrap{display:flex;align-items:center;gap:8px}
+.nav-links{display:flex;align-items:center;gap:4px;min-width:0;flex:1;overflow-x:auto;scrollbar-width:none}
+nav.main a{color:var(--text);padding:12px 14px;font-weight:600;font-size:14px;white-space:nowrap;border-bottom:3px solid transparent;text-transform:uppercase}
+nav.main a:hover,nav.main a.on{border-color:#c91e2b}
+.social-nav{display:flex;align-items:center;gap:8px;flex:none;padding-left:8px}
+nav.main .social-nav a{display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;padding:0;border:0;border-radius:50%;background:var(--purple)}
+nav.main .social-nav a:hover{background:#c91e2b}
+.social-nav svg{display:block;width:24px;height:24px;margin:0 auto;fill:#fff}
+.social-nav .instagram-icon{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.social-nav .instagram-icon .dot{fill:#fff;stroke:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
 
 /* lead */
-.lead{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;padding:34px 0 18px}
-.hero{position:relative;background:var(--purple);color:#fff;min-height:360px;padding:32px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.hero-copy{position:relative;max-width:58ch}
-.tag{display:inline-block;background:var(--yellow);color:var(--purple);font-weight:600;font-size:13.5px;padding:2px 10px;margin-bottom:12px;align-self:flex-start}
-.hero h1{font:400 clamp(22px,2.3vw,30px)/1.08 var(--head);margin:0 0 14px;max-width:18ch;overflow-wrap:anywhere}
-.hero p{margin:0 0 16px;max-width:52ch;color:#e6dcf7}
+.lead{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);gap:28px;padding:28px 0 20px}
+.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:430px;padding:0;overflow:hidden;background:var(--purple-deep);color:#fff}
+.hero::after{content:"";position:absolute;inset:35% 0 0;z-index:0;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.hero-copy{position:relative;z-index:1;max-width:68ch;padding:28px}
+.tag{display:inline-block;background:#c91e2b;color:#fff;font:600 12px var(--body);padding:4px 9px;margin-bottom:10px;text-transform:uppercase}
+.hero h1{font:700 clamp(27px,3vw,42px)/1.08 var(--head);margin:0 0 12px;max-width:22ch;overflow-wrap:anywhere}
+.hero p{margin:0 0 12px;max-width:52ch;color:#ededed}
 .meta{font-size:14px;color:var(--muted)}
-.hero .meta{color:#cbbbe8}
-.side h2{font:400 20px var(--head);margin:0 0 6px;padding-bottom:10px;border-bottom:4px solid var(--yellow)}
-.side article{padding:14px 0;border-bottom:1px solid var(--line)}
+.hero .meta{color:#ddd}
+.side h2{font:700 19px var(--body);margin:0 0 4px;padding-bottom:10px;border-bottom:3px solid #c91e2b;text-transform:uppercase}
+.side article{display:grid;grid-template-columns:1fr 105px;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.side article>a{grid-column:1/-1;display:grid;grid-template-columns:1fr 105px;gap:10px;align-items:center}
+.side .story-image{grid-column:2;grid-row:1;width:105px;height:78px;object-fit:cover}
+.side article .meta{grid-column:1}
 .side h3{margin:4px 0;font-size:18px;line-height:1.3;font-weight:600}
-.side a:hover h3,.feed a:hover h3{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:3px}
+.side a:hover h3,.feed a:hover h3{text-decoration:underline;text-decoration-color:#c91e2b;text-decoration-thickness:2px;text-underline-offset:3px}
 /* feed */
-.feedhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 10px}
-.feedhead h2{font:400 26px var(--head);margin:0}
+.feedhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 6px}
+.feedhead h2{font:700 24px var(--body);margin:0;text-transform:uppercase}
 .feed{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.feed article{background:var(--surface);border-top:5px solid var(--purple);padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px}
-.feed article:nth-child(3n+2){border-top-color:var(--yellow)}
-.feed h3{margin:0;font-size:20px;line-height:1.28;font-weight:600}
+.feed article{min-width:0;background:var(--surface);border-top:1px solid var(--line);padding:14px 0 18px;display:flex;flex-direction:column;gap:8px}
+.feed .story-image{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+.feed .tag{align-self:flex-start;margin:0}
+.feed h3{margin:0;font:700 20px/1.26 var(--head)}
 .feed-status{margin:0 0 12px;color:var(--muted);font-size:14px}
+.sources{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 10px}
+.source-card{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:88px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-left:4px solid #c91e2b}
+.source-card strong{display:block;font:700 19px var(--head)}
+.source-card span{display:block;color:var(--muted);font-size:13px}
+.source-card b{color:#c91e2b;font-size:23px}
+.source-card:hover{border-color:#c91e2b}
 
 /* audio band */
 .audio{background:var(--yellow);color:var(--black);margin:46px 0 0}
@@ -101,15 +121,22 @@ footer a:hover{color:var(--yellow)}
 
 @media (max-width:860px){
   .lead,.duo{grid-template-columns:1fr}
-  .feed{grid-template-columns:1fr 1fr}
+  .side #side{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+  .feed{grid-template-columns:repeat(2,minmax(0,1fr))}
   .audio .wrap{grid-template-columns:1fr;text-align:left}
   .tools .date{display:none}
 }
 @media (max-width:560px){
   .feed{grid-template-columns:1fr}
-  .hero{min-height:300px;padding:22px}
-  .bar{gap:10px}
+  .hero{min-height:340px}
+  .hero-copy{padding:20px}
+  .side #side{display:block}
+  .sources{grid-template-columns:1fr}
+  .bar{flex-wrap:wrap;gap:10px}
+  .brand{flex:1 1 100%}
   .brand-logo{width:72px;height:72px}
+  .site-title{min-height:54px;margin-right:0;padding:8px 12px;font-size:clamp(17px,5vw,23px)}
+  .tools{margin-left:auto}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -140,6 +167,7 @@ footer a:hover{color:var(--yellow)}
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Hayle Media Solutions home">
       <img class="brand-logo" src="assets/hayle-media-solutions-logo.png" alt="">
+      <span class="site-title">Hayle Media Solutions</span>
     </a>
     <div class="tools">
       <span class="date" id="date"></span>
@@ -148,9 +176,21 @@ footer a:hover{color:var(--yellow)}
     </div>
   </div>
 </header>
-<nav class="main" aria-label="Sections"><div class="wrap">
-  <a class="on" href="#top">Home</a><a href="#news">Latest news</a><a href="https://www.bbc.com/somali" target="_blank" rel="noopener noreferrer">Source BBC Somali</a>
+<nav class="main" aria-label="Sections"><div class="wrap"><div class="nav-links">
+  <a class="on" href="#top" data-source-filter="all">Home</a><a href="#news" data-source-filter="all">Latest news</a>
+  <a href="#news" data-source-filter="bbc">BBC Somali</a>
+  <a href="#news" data-source-filter="gaylan">Gaylan Media</a>
+  <a href="#news" data-source-filter="mm">MM Somali TV</a>
   <a href="#audio">Audio</a><a href="#services">Our services</a>
+  </div>
+  <div class="social-nav" aria-label="Follow Hayle Media">
+    <a href="https://www.facebook.com/haylemedia" target="_blank" rel="noopener noreferrer" aria-label="Follow Hayle Media on Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6H17V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.5v3.2h2.8V21z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/haylemedia?evlk=NjFwODJ3YzN1ZmEw" target="_blank" rel="noopener noreferrer" aria-label="Follow Hayle Media on Instagram">
+      <svg class="instagram-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="18" cy="6" r="1.2"/></svg>
+    </a>
+  </div>
 </div></nav>
 
 <main id="top">
@@ -161,9 +201,20 @@ footer a:hover{color:var(--yellow)}
     </section>
 
     <section id="news">
-      <div class="feedhead"><h2>Latest headlines</h2></div>
+      <div class="feedhead"><h2 id="feedhead-title">Latest headlines from all sources</h2></div>
       <p class="feed-status" id="feed-status" role="status" aria-live="polite">Loading latest headlines…</p>
       <div class="feed" id="feed" aria-live="polite"></div>
+    </section>
+    <section class="sources" aria-label="More Somali news sources">
+      <a class="source-card" href="https://www.bbc.com/somali" target="_blank" rel="noopener noreferrer">
+        <div><strong>BBC Somali</strong><span>Visit the source website</span></div><b aria-hidden="true">↗</b>
+      </a>
+      <a class="source-card" href="https://gaylanmedia.com/" target="_blank" rel="noopener noreferrer">
+        <div><strong>Gaylan Media</strong><span>Visit the source website</span></div><b aria-hidden="true">↗</b>
+      </a>
+      <a class="source-card" href="https://www.mmsomalitv.com/" target="_blank" rel="noopener noreferrer">
+        <div><strong>MM Somali TV</strong><span>Visit the source website</span></div><b aria-hidden="true">↗</b>
+      </a>
     </section>
   </div>
 
@@ -203,7 +254,10 @@ footer a:hover{color:var(--yellow)}
 <footer>
   <div class="wrap">
     <div><strong>Hayle Media Solutions</strong><br>Berbera, Somaliland</div>
-    <div>Contact: <a href="mailto:info@haylemedia.example">info@haylemedia.example</a><br>Facebook: Hayle Media Solutions</div>
+    <div>Contact: <a href="mailto:info@haylemedia.example">info@haylemedia.example</a><br>
+      Facebook: <a href="https://www.facebook.com/haylemedia" target="_blank" rel="noopener noreferrer" aria-label="Hayle Media on Facebook">Hayle Media</a><br>
+      Instagram: <a href="https://www.instagram.com/haylemedia?evlk=NjFwODJ3YzN1ZmEw" target="_blank" rel="noopener noreferrer" aria-label="Hayle Media on Instagram">haylemedia</a>
+    </div>
     <div>© <span id="yr"></span> Hayle Media Solutions.<br>All rights reserved.</div>
   </div>
 </footer>
@@ -212,24 +266,74 @@ footer a:hover{color:var(--yellow)}
 const $=id=>document.getElementById(id);
 const BBC_FEED="https://feeds.bbci.co.uk/somali/rss.xml";
 const BBC_API="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(BBC_FEED);
+const GAYLAN_API="https://api.gaylanmedia.com/api/v1/articles?excludeCategory=opinion";
+const MM_API="https://mmsomalitv.vercel.app/api/articles?limit=12";
+const MAX_STORIES_PER_SOURCE=12;
 const REFRESH_INTERVAL=15*60*1000;
-let stories=[];
+const sourceStories={bbc:[],gaylan:[],mm:[]};
+const sourceNames={bbc:"BBC Somali",gaylan:"Gaylan Media",mm:"MM Somali TV"};
+let activeSource="all";
 let lastUpdatedAt=0;
 let loading=false;
 
-function trustedBbcLink(value){
+function trustedLink(value,hostPattern){
   try{
     const url=new URL(value);
-    return url.protocol==="https:"&&/^(?:[a-z0-9-]+\.)*(?:bbc\.com|bbc\.co\.uk)$/i.test(url.hostname)?url.href:"";
+    return url.protocol==="https:"&&hostPattern.test(url.hostname)?url.href:"";
   }catch{return "";}
 }
-function normalizeStory(item){
+function trustedImageUrl(value){
+  try{
+    const url=new URL(value);
+    return url.protocol==="https:"?url.href:"";
+  }catch{return "";}
+}
+async function fetchWithTimeout(url,options={}){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),15000);
+  try{
+    return await fetch(url,{...options,signal:controller.signal});
+  }finally{
+    clearTimeout(timeout);
+  }
+}
+function normalizeStory(item,source,link){
   if(!item||typeof item!=="object")return null;
   const title=typeof item.title==="string"?item.title.trim():"";
-  const link=trustedBbcLink(item.link);
   if(!title||!link)return null;
-  const timestamp=Date.parse(item.pubDate||"");
-  return{title,link,publishedAt:Number.isFinite(timestamp)?timestamp:0};
+  const timestamp=Date.parse(item.publishedAt||item.pubDate||"");
+  return{
+    title,
+    link,
+    source,
+    image:trustedImageUrl(item.image||item.thumbnail||item.coverImage?.url||item.enclosure?.link||""),
+    publishedAt:Number.isFinite(timestamp)?timestamp:0
+  };
+}
+function normalizeBbcStory(item){
+  const link=trustedLink(item?.link,/^(?:[a-z0-9-]+\.)*(?:bbc\.com|bbc\.co\.uk)$/i);
+  return normalizeStory(item,sourceNames.bbc,link);
+}
+function normalizeGaylanStory(item){
+  if(typeof item?.slug!=="string"||!item.slug)return null;
+  const category=typeof item.country==="string"&&item.country?item.country:"";
+  const path=["news",category,item.slug].filter(Boolean).map(encodeURIComponent).join("/");
+  const link=trustedLink(`https://gaylanmedia.com/${path}`,/^([a-z0-9-]+\.)*gaylanmedia\.com$/i);
+  return normalizeStory(item,sourceNames.gaylan,link);
+}
+function normalizeMmStory(item){
+  if(typeof item?.slug!=="string"||!item.slug||item.status&&item.status!=="PUBLISHED")return null;
+  const link=trustedLink(`https://www.mmsomalitv.com/article/${encodeURIComponent(item.slug)}`,/^([a-z0-9-]+\.)*mmsomalitv\.com$/i);
+  return normalizeStory(item,sourceNames.mm,link);
+}
+async function fetchJinaJson(url){
+  const response=await fetchWithTimeout(`https://r.jina.ai/${url}`,{cache:"no-store"});
+  if(!response.ok)throw new Error(`Reader service returned ${response.status}`);
+  const text=await response.text();
+  const marker="Markdown Content:";
+  const contentStart=text.indexOf(marker);
+  if(contentStart<0)throw new Error("Reader service response did not contain article data");
+  return JSON.parse(text.slice(contentStart+marker.length).trim());
 }
 function externalLink(url){
   const link=document.createElement("a");
@@ -238,13 +342,25 @@ function externalLink(url){
   link.rel="noopener noreferrer";
   return link;
 }
-function makeMeta(){
+function makeMeta(story){
   const meta=document.createElement("span");
   meta.className="meta";
-  meta.textContent="Source BBC Somali";
+  meta.textContent=`Source ${story.source}`;
   return meta;
 }
+function makeStoryImage(story,className,loading){
+  if(!story.image)return null;
+  const image=document.createElement("img");
+  image.className=className;
+  image.src=story.image;
+  image.alt="";
+  image.loading=loading;
+  image.decoding="async";
+  return image;
+}
 function renderStories(){
+  const stories=Object.values(sourceStories).flat().sort((a,b)=>b.publishedAt-a.publishedAt);
+  if(!stories.length)return;
   const [lead,...otherStories]=stories;
   const hero=$("hero");
   hero.replaceChildren();
@@ -258,7 +374,9 @@ function renderStories(){
   headline.textContent=lead.title;
   const summary=document.createElement("p");
   summary.textContent="Open the full story.";
-  copy.append(headline,summary,makeMeta());
+  copy.append(headline,summary,makeMeta(lead));
+  const heroImage=makeStoryImage(lead,"hero-image","eager");
+  if(heroImage)hero.append(heroImage);
   hero.append(copy);
 
   const side=$("side");
@@ -268,36 +386,55 @@ function renderStories(){
     const headline=document.createElement("h3");
     headline.textContent=story.title;
     link.append(headline);
-    article.append(link,makeMeta());
+    const image=makeStoryImage(story,"story-image","lazy");
+    if(image)link.append(image);
+    article.append(link,makeMeta(story));
     return article;
   }));
-  $("tick").textContent=stories.slice(0,3).map(story=>story.title).join("   •   ");
+  $("tick").textContent=stories.slice(0,3).map(story=>`${story.source}: ${story.title}`).join("   •   ");
+  renderFeed(stories);
+}
+function renderFeed(allStories=Object.values(sourceStories).flat().sort((a,b)=>b.publishedAt-a.publishedAt)){
+  const stories=activeSource==="all"?allStories:sourceStories[activeSource];
+  const heading=activeSource==="all"?"Latest headlines from all sources":`Latest headlines from ${sourceNames[activeSource]}`;
+  $("feedhead-title").textContent=heading;
   $("feed").replaceChildren(...stories.map(story=>{
     const article=document.createElement("article");
     const link=externalLink(story.link);
     const headline=document.createElement("h3");
     headline.textContent=story.title;
+    const image=makeStoryImage(story,"story-image","lazy");
+    if(image)link.append(image);
     link.append(headline);
-    article.append(link,makeMeta());
+    article.append(link,makeMeta(story));
     return article;
   }));
 }
-function showUnavailable(){
+document.querySelectorAll("nav.main [data-source-filter]").forEach(link=>{
+  link.addEventListener("click",()=>{
+    activeSource=link.dataset.sourceFilter;
+    document.querySelectorAll("nav.main [data-source-filter]").forEach(filterLink=>{
+      filterLink.classList.toggle("on",filterLink===link);
+    });
+    renderFeed();
+  });
+});
+function showUnavailable(failedSources){
   const hero=$("hero");
   hero.removeAttribute("href");
   hero.removeAttribute("target");
   hero.removeAttribute("rel");
-  hero.setAttribute("aria-label","BBC Somali news unavailable");
+  hero.setAttribute("aria-label","News sources unavailable");
   const copy=document.createElement("div");
   copy.className="hero-copy";
   const headline=document.createElement("h1");
   headline.textContent="Live headlines are temporarily unavailable.";
   const summary=document.createElement("p");
-  summary.textContent="Use the source link above or wait while we retry.";
+  summary.textContent=`${failedSources.join(", ")} could not be loaded. We will retry automatically.`;
   copy.append(headline,summary);
   hero.replaceChildren(copy);
   $("side").replaceChildren();
-  $("tick").textContent="Live news is temporarily unavailable.";
+  $("tick").textContent="Live headlines are temporarily unavailable.";
   $("feed").textContent="Unable to load live headlines right now.";
 }
 function loadTime(){
@@ -306,30 +443,70 @@ function loadTime(){
 async function loadStories(){
   if(loading)return;
   loading=true;
-  const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),15000);
-  if(!stories.length)$("feed-status").textContent="Loading latest headlines…";
+  const currentStories=()=>Object.values(sourceStories).flat();
   try{
-    const response=await fetch(BBC_API,{cache:"no-store",signal:controller.signal});
-    if(!response.ok)throw new Error(`BBC feed service returned ${response.status}`);
-    const data=await response.json();
-    if(data.status!=="ok"||!Array.isArray(data.items))throw new Error(data.message||"BBC feed response was invalid");
-    const nextStories=data.items.map(normalizeStory).filter(Boolean);
-    if(!nextStories.length)throw new Error("BBC feed did not contain any valid stories");
-    stories=nextStories;
-    lastUpdatedAt=Date.now();
-    renderStories();
-    $("feed-status").textContent=`Live headlines updated ${loadTime()}`;
-  }catch(error){
-    console.error("Could not load BBC Somali headlines.",error);
+    if(!currentStories().length)$("feed-status").textContent="Loading headlines from BBC Somali, Gaylan Media, and MM Somali TV…";
+    const feeds=[
+      {
+        key:"bbc",
+        load:async()=>{
+          const response=await fetchWithTimeout(BBC_API,{cache:"no-store"});
+          if(!response.ok)throw new Error(`BBC feed service returned ${response.status}`);
+          const data=await response.json();
+          if(data.status!=="ok"||!Array.isArray(data.items))throw new Error(data.message||"BBC feed response was invalid");
+          return data.items.map(normalizeBbcStory).filter(Boolean);
+        }
+      },
+      {
+        key:"gaylan",
+        load:async()=>{
+          const data=await fetchJinaJson(GAYLAN_API);
+          if(!Array.isArray(data))throw new Error("Gaylan Media response was invalid");
+          return data.map(normalizeGaylanStory).filter(Boolean).sort((a,b)=>b.publishedAt-a.publishedAt).slice(0,MAX_STORIES_PER_SOURCE);
+        }
+      },
+      {
+        key:"mm",
+        load:async()=>{
+          const data=await fetchJinaJson(MM_API);
+          if(!Array.isArray(data.data))throw new Error("MM Somali TV response was invalid");
+          return data.data.map(normalizeMmStory).filter(Boolean).sort((a,b)=>b.publishedAt-a.publishedAt).slice(0,MAX_STORIES_PER_SOURCE);
+        }
+      }
+    ];
+    const results=await Promise.allSettled(feeds.map(feed=>feed.load()));
+    const failedSources=[];
+    let updated=false;
+    results.forEach((result,index)=>{
+      const {key}=feeds[index];
+      if(result.status==="fulfilled"&&result.value.length){
+        sourceStories[key]=result.value;
+        updated=true;
+      }else{
+        failedSources.push(sourceNames[key]);
+        console.error(`Could not load ${sourceNames[key]} headlines.`,result.status==="rejected"?result.reason:new Error("No valid stories were returned"));
+      }
+    });
+    const stories=currentStories();
     if(stories.length){
-      $("feed-status").textContent=`Could not refresh. Showing headlines last loaded at ${loadTime()}.`;
+      if(updated)lastUpdatedAt=Date.now();
+      renderStories();
+      const counts=Object.entries(sourceStories).filter(([,items])=>items.length).map(([key,items])=>`${sourceNames[key]}: ${items.length}`).join(" · ");
+      const updateStatus=updated?`Live headlines updated ${loadTime()} · ${counts}`:`Could not refresh headlines. Showing stories last loaded ${loadTime()} · ${counts}`;
+      $("feed-status").textContent=failedSources.length?`${updateStatus} · Could not refresh ${failedSources.join(", ")}.`:updateStatus;
     }else{
-      showUnavailable();
+      showUnavailable(failedSources);
+      $("feed-status").textContent="Headlines could not be loaded. Retrying automatically.";
+    }
+  }catch(error){
+    console.error("Could not update news headlines.",error);
+    if(currentStories().length){
+      $("feed-status").textContent=`Could not refresh. Showing stories last loaded ${loadTime()}.`;
+    }else{
+      showUnavailable(Object.values(sourceNames));
       $("feed-status").textContent="Headlines could not be loaded. Retrying automatically.";
     }
   }finally{
-    clearTimeout(timeout);
     loading=false;
   }
 }
