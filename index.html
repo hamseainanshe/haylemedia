@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hayle Media Solutions – Live News</title>
+<title>Hayle Media Solutions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Outfit:wght@400;500;600&display=swap">
 <style>
@@ -37,8 +37,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 /* header */
 header.top{background:var(--surface);color:var(--text);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
-.brand{display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
 .brand-logo{display:block;width:72px;height:72px;flex:none;object-fit:contain}
+.site-title{display:flex;align-items:center;flex:1;min-width:0;min-height:60px;margin-right:12px;padding:8px 16px;color:var(--text);font-size:clamp(20px,2.4vw,28px);font-weight:700;line-height:1.15}
 .tools{display:flex;align-items:center;gap:10px;font-size:14px}
 .tools .date{opacity:.85}
 .btn{font:600 15px var(--body);border:0;cursor:pointer;padding:10px 18px;background:var(--yellow);color:var(--purple);border-radius:2px}
@@ -46,9 +47,16 @@ header.top{background:var(--surface);color:var(--text);border-bottom:1px solid v
  .ghost{background:transparent;color:var(--text);border:1.5px solid var(--line);padding:8px 12px}
  .ghost:hover{background:var(--bg)}
 nav.main{background:var(--surface);border-bottom:2px solid var(--text);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
-nav.main .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.main .wrap{display:flex;align-items:center;gap:8px}
+.nav-links{display:flex;align-items:center;gap:4px;min-width:0;flex:1;overflow-x:auto;scrollbar-width:none}
 nav.main a{color:var(--text);padding:12px 14px;font-weight:600;font-size:14px;white-space:nowrap;border-bottom:3px solid transparent;text-transform:uppercase}
 nav.main a:hover,nav.main a.on{border-color:#c91e2b}
+.social-nav{display:flex;align-items:center;gap:8px;flex:none;padding-left:8px}
+nav.main .social-nav a{display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;padding:0;border:0;border-radius:50%;background:var(--purple)}
+nav.main .social-nav a:hover{background:#c91e2b}
+.social-nav svg{display:block;width:24px;height:24px;margin:0 auto;fill:#fff}
+.social-nav .instagram-icon{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.social-nav .instagram-icon .dot{fill:#fff;stroke:none}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
 
 /* lead */
@@ -124,8 +132,11 @@ footer a:hover{color:var(--yellow)}
   .hero-copy{padding:20px}
   .side #side{display:block}
   .sources{grid-template-columns:1fr}
-  .bar{gap:10px}
+  .bar{flex-wrap:wrap;gap:10px}
+  .brand{flex:1 1 100%}
   .brand-logo{width:72px;height:72px}
+  .site-title{min-height:54px;margin-right:0;padding:8px 12px;font-size:clamp(17px,5vw,23px)}
+  .tools{margin-left:auto}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -156,6 +167,7 @@ footer a:hover{color:var(--yellow)}
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Hayle Media Solutions home">
       <img class="brand-logo" src="assets/hayle-media-solutions-logo.png" alt="">
+      <span class="site-title">Hayle Media Solutions</span>
     </a>
     <div class="tools">
       <span class="date" id="date"></span>
@@ -164,11 +176,21 @@ footer a:hover{color:var(--yellow)}
     </div>
   </div>
 </header>
-<nav class="main" aria-label="Sections"><div class="wrap">
-  <a class="on" href="#top">Home</a><a href="#news">Latest news</a><a href="https://www.bbc.com/somali" target="_blank" rel="noopener noreferrer">Source BBC Somali</a>
-  <a href="https://gaylanmedia.com/" target="_blank" rel="noopener noreferrer">Gaylan Media</a>
-  <a href="https://www.mmsomalitv.com/" target="_blank" rel="noopener noreferrer">MM Somali TV</a>
+<nav class="main" aria-label="Sections"><div class="wrap"><div class="nav-links">
+  <a class="on" href="#top" data-source-filter="all">Home</a><a href="#news" data-source-filter="all">Latest news</a>
+  <a href="#news" data-source-filter="bbc">BBC Somali</a>
+  <a href="#news" data-source-filter="gaylan">Gaylan Media</a>
+  <a href="#news" data-source-filter="mm">MM Somali TV</a>
   <a href="#audio">Audio</a><a href="#services">Our services</a>
+  </div>
+  <div class="social-nav" aria-label="Follow Hayle Media">
+    <a href="https://www.facebook.com/haylemedia" target="_blank" rel="noopener noreferrer" aria-label="Follow Hayle Media on Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6H17V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.5v3.2h2.8V21z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/haylemedia?evlk=NjFwODJ3YzN1ZmEw" target="_blank" rel="noopener noreferrer" aria-label="Follow Hayle Media on Instagram">
+      <svg class="instagram-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="18" cy="6" r="1.2"/></svg>
+    </a>
+  </div>
 </div></nav>
 
 <main id="top">
@@ -179,7 +201,7 @@ footer a:hover{color:var(--yellow)}
     </section>
 
     <section id="news">
-      <div class="feedhead"><h2>Latest headlines from all sources</h2></div>
+      <div class="feedhead"><h2 id="feedhead-title">Latest headlines from all sources</h2></div>
       <p class="feed-status" id="feed-status" role="status" aria-live="polite">Loading latest headlines…</p>
       <div class="feed" id="feed" aria-live="polite"></div>
     </section>
@@ -250,6 +272,7 @@ const MAX_STORIES_PER_SOURCE=12;
 const REFRESH_INTERVAL=15*60*1000;
 const sourceStories={bbc:[],gaylan:[],mm:[]};
 const sourceNames={bbc:"BBC Somali",gaylan:"Gaylan Media",mm:"MM Somali TV"};
+let activeSource="all";
 let lastUpdatedAt=0;
 let loading=false;
 
@@ -369,6 +392,12 @@ function renderStories(){
     return article;
   }));
   $("tick").textContent=stories.slice(0,3).map(story=>`${story.source}: ${story.title}`).join("   •   ");
+  renderFeed(stories);
+}
+function renderFeed(allStories=Object.values(sourceStories).flat().sort((a,b)=>b.publishedAt-a.publishedAt)){
+  const stories=activeSource==="all"?allStories:sourceStories[activeSource];
+  const heading=activeSource==="all"?"Latest headlines from all sources":`Latest headlines from ${sourceNames[activeSource]}`;
+  $("feedhead-title").textContent=heading;
   $("feed").replaceChildren(...stories.map(story=>{
     const article=document.createElement("article");
     const link=externalLink(story.link);
@@ -381,6 +410,15 @@ function renderStories(){
     return article;
   }));
 }
+document.querySelectorAll("nav.main [data-source-filter]").forEach(link=>{
+  link.addEventListener("click",()=>{
+    activeSource=link.dataset.sourceFilter;
+    document.querySelectorAll("nav.main [data-source-filter]").forEach(filterLink=>{
+      filterLink.classList.toggle("on",filterLink===link);
+    });
+    renderFeed();
+  });
+});
 function showUnavailable(failedSources){
   const hero=$("hero");
   hero.removeAttribute("href");
